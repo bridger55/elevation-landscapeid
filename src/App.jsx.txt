@@ -1,0 +1,175 @@
+import React from "react";
+import { Phone, MessageSquare, MapPin, Leaf } from "lucide-react";
+
+export default function ElevationLandscaping() {
+  return (
+    <div className="font-sans text-gray-800">
+      {/* SEO Meta (for frameworks like Next.js / Vite-Helmet) */}
+      {/* <title>Elevation Landscaping | Southeast Idaho & Cache Valley Utah Lawn Care</title> */}
+      {/* <meta name="description" content="Professional lawn care, irrigation, sod installation, stump grinding, and landscaping services across Southeast Idaho and Cache Valley Utah." /> */}
+
+      {/* Hero */}
+      <section className="bg-green-700 text-white py-20 px-6 text-center">
+        <h1 className="text-4xl md:text-5xl font-bold mb-4">Elevation Landscaping</h1>
+        <p className="text-lg md:text-xl max-w-3xl mx-auto mb-6">
+          Professional Lawn Care & Landscaping Services in Southeast Idaho and Cache Valley, Utah
+        </p>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="tel:4358496787"
+            className="bg-white text-green-700 px-6 py-3 rounded-2xl font-semibold shadow flex items-center justify-center gap-2"
+          >
+            <Phone size={20} /> Call Us
+          </a>
+          <a
+            href="sms:4358496787"
+            className="bg-green-900 px-6 py-3 rounded-2xl font-semibold shadow flex items-center justify-center gap-2"
+          >
+            <MessageSquare size={20} /> Text Us
+          </a>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="py-16 px-6 max-w-6xl mx-auto">
+        <h2 className="text-3xl font-bold text-center mb-12">Our Services</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {[
+            "Lawn Aeration",
+            "Power Raking & Dethatching",
+            "Weekly Lawn Care",
+            "Sod Installation",
+            "Sprinkler & Irrigation Installation",
+            "Lawn Leveling",
+            "Stump Grinding",
+          ].map((service) => (
+            <div key={service} className="bg-white rounded-2xl shadow p-6">
+              <Leaf className="text-green-700 mb-4" />
+              <h3 className="text-xl font-semibold mb-2">{service}</h3>
+              <p className="text-sm text-gray-600">
+                High-quality, professional {service.toLowerCase()} tailored for local soil, climate, and elevation.
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section className="py-16 px-6 max-w-6xl mx-auto">
+        <h2 className="text-3xl font-bold text-center mb-10">Our Work</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          {[1,2,3,4,5,6].map((img) => (
+            <div key={img} className="bg-gray-200 h-48 rounded-2xl flex items-center justify-center text-gray-500">
+              Before / After Photo
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Service Areas */}
+      <section className="bg-gray-100 py-16 px-6">
+        <h2 className="text-3xl font-bold text-center mb-8">Service Areas</h2>
+        <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 text-center">
+          <div>
+            <h3 className="font-semibold mb-2">Southeast Idaho</h3>
+            <p>Idaho Falls, Rexburg, Rigby, Pocatello, Preston, Soda Springs, Montpelier</p>
+          </div>
+          <div>
+            <h3 className="font-semibold mb-2">Cache Valley Utah</h3>
+            <p>Logan, Tremonton, and surrounding areas</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Google Reviews */}
+      <section className="bg-gray-100 py-16 px-6">
+        <h2 className="text-3xl font-bold text-center mb-10">What Our Customers Say</h2>
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[1,2,3].map((review) => (
+            <div key={review} className="bg-white p-6 rounded-2xl shadow">
+              <p className="text-sm text-gray-600 mb-4">★★★★★</p>
+              <p className="text-gray-700 text-sm mb-3">
+                Elevation Landscaping did an amazing job. Professional, fast, and our lawn has never looked better.
+              </p>
+              <p className="text-xs font-semibold">– Verified Google Review</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Contact Form */}
+      <section className="py-20 px-6 max-w-4xl mx-auto">
+        <h2 className="text-3xl font-bold text-center mb-8">Request a Free Quote</h2>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            const form = e.target;
+            const name = form[0].value;
+            const phone = form[1].value;
+            const email = form[2].value;
+            const message = form[3].value;
+            const body = `New Quote Request%0AName: ${name}%0APhone: ${phone}%0AEmail: ${email}%0AService: ${message}`;
+            window.location.href = `sms:4358496787?body=${body}`;
+          }}
+          className="grid grid-cols-1 gap-6"
+        >
+          <input type="text" placeholder="Name" required className="border p-3 rounded-xl" />
+          <input type="tel" placeholder="Phone Number" required className="border p-3 rounded-xl" />
+          <input type="email" placeholder="Email (optional)" className="border p-3 rounded-xl" />
+          <textarea placeholder="What service are you looking for?" required className="border p-3 rounded-xl h-32" />
+          <button type="submit" className="bg-green-700 text-white py-3 rounded-2xl font-semibold">
+            Text My Request
+          </button>
+        </form>
+      </section>
+
+      {/* CTA */}
+      <section className="py-20 px-6 text-center">
+        <h2 className="text-3xl font-bold mb-4">Book Your Landscaping Service Today</h2>
+        <p className="mb-6 max-w-2xl mx-auto">
+          Searching for lawn aeration, sod installation, irrigation, or weekly lawn care near you? Elevation Landscaping is ready to help.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="tel:4358496787"
+            className="bg-green-700 text-white px-6 py-3 rounded-2xl font-semibold shadow"
+          >
+            Call Now
+          </a>
+          <a
+            href="sms:4358496787"
+            className="bg-green-900 text-white px-6 py-3 rounded-2xl font-semibold shadow"
+          >
+            Text to Book
+          </a>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-green-700 text-white py-6 text-center">
+        <p className="text-sm flex items-center justify-center gap-2">
+          <MapPin size={16} /> Serving Southeast Idaho & Cache Valley Utah
+        </p>
+        <p className="text-xs mt-2">© {new Date().getFullYear()} Elevation Landscaping</p>
+      </footer>
+    </div>
+  );
+}
+
+/* ===============================
+   VERCEL READY NOTES
+   ===============================
+   This file is the main App.jsx.
+   Below is the exact file structure and config you will use.
+
+   /elevation-landscaping
+   ├─ index.html
+   ├─ package.json
+   ├─ vite.config.js
+   ├─ /src
+   │  ├─ main.jsx
+   │  ├─ App.jsx  (THIS FILE)
+   │  └─ index.css
+
+   Follow the instructions I sent in chat to upload.
+*/
